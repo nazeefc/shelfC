@@ -43,7 +43,11 @@ dependencies {
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.lifecycle.viewmodel.ktx)
     implementation(libs.androidx.recyclerview)
+    implementation(libs.androidx.exifinterface)
+    implementation(libs.opencv)
     implementation(libs.coil)
+    implementation("org.tensorflow:tensorflow-lite:2.16.1")
+    implementation("org.tensorflow:tensorflow-lite-gpu:2.16.1")
     ksp(libs.androidx.room.compiler)
 
     testImplementation(libs.junit)

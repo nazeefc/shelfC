@@ -20,8 +20,15 @@ interface DisplayDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(displays: List<DisplayEntity>)
 
-    @Query("UPDATE displays SET after_image_path = :afterImagePath WHERE display_id = :displayId")
-    suspend fun updateAfterImagePath(displayId: String, afterImagePath: String)
+    @Query(
+        "UPDATE displays SET after_image_path = :afterImagePath, " +
+            "after_image_time = :afterImageTime WHERE display_id = :displayId"
+    )
+    suspend fun updateAfterImagePath(
+        displayId: String,
+        afterImagePath: String,
+        afterImageTime: String
+    )
 
     @Query("DELETE FROM displays")
     suspend fun deleteAll()
@@ -29,6 +36,9 @@ interface DisplayDao {
 
 @Dao
 interface SkuDao {
+    @Query("SELECT * FROM skus WHERE display_id = :displayId ORDER BY id ASC")
+    fun observeForDisplay(displayId: String): Flow<List<SkuEntity>>
+
     @Query("SELECT COUNT(*) FROM skus")
     suspend fun count(): Int
 
